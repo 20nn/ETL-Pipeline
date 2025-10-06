@@ -1,37 +1,61 @@
 # ETL-Pipeline
-Stock Data Pipeline
-Gets stock prices and saves them to a database.
-Setup
-bash# Install libraries
+# 🧠 ETL Pipeline – Stock Data
+
+Simple ETL pipeline that fetches stock prices from Alpha Vantage, cleans them, and saves to a local SQLite database.
+
+---
+
+## ⚙️ Setup
+
+```bash
 pip install -r requirements.txt
+```
 
-# Get API key from here:
-# https://www.alphavantage.co/support/#api-key
+Get your free API key from [Alpha Vantage](https://www.alphavantage.co/support/#api-key) and add it in `config.py`:
+```python
+API_KEY = "your_api_key_here"
+```
 
-# Put your key in config.py:
-API_KEY = ""
+---
 
-# Run it
+## ▶️ Run
+
+```bash
 python main.py
-Files
+```
 
-config.py - Your API key goes here
-extract.py - Gets data from internet
-transform.py - Cleans the data
-load.py - Saves to database
-main.py - Runs everything
-scheduler.py - Runs every day at 6pm
+To run daily at 6 PM:
+```bash
+python scheduler.py
+```
 
-What we have
+---
 
-Raw data in raw_data/ folder
-Database file stock_data.db
+## 📁 Files
 
-To change stocks
-Edit config.py:
-pythonSYMBOLS = ["AAPL", "GOOG", "MSFT"] 
-Run daily
-bashpython scheduler.py
-Leave it running.
-View data
-Use DataGrip or any SQLite tool to open stock_data.db
+| File | Description |
+|------|--------------|
+| config.py | API key and symbols |
+| extract.py | Fetches raw data |
+| transform.py | Cleans and formats |
+| load.py | Saves to database |
+| main.py | Runs the pipeline |
+| scheduler.py | Automates daily run |
+
+---
+
+## 💾 Data
+
+- Raw files: `raw_data/`  
+- Database: `stock_data.db` (SQLite)
+
+View it with **DataGrip** or any SQLite viewer.
+
+---
+
+## 🔧 Change Stocks
+
+Edit in `config.py`:
+```python
+SYMBOLS = ["AAPL", "GOOG", "MSFT"]
+```
