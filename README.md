@@ -1,4 +1,3 @@
-# ETL-Pipeline
 # 🧠 ETL Pipeline – Stock Data
 
 Simple ETL pipeline that fetches stock prices from Alpha Vantage, cleans them, and saves to a local SQLite database.
